@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade System</title>
+</head>
+
+<body>
+
+<h2>Student Grade Management System</h2>
+
+Enter Student Name:
+<input type="text" id="name">
+
+<button onclick="checkGrade()">Login</button>
+
+<div id="result"></div>
+
+<script>
+
+function checkGrade() {
+
+    let name = document.getElementById("name").value.toLowerCase().trim();
+
+    let math, physics, geography, history;
+
+    if (name == "abebe") {
+        math = 85;
+        physics = 90;
+        geography = 75;
+        history = 80;
+    }
+    else if (name == "sara") {
+        math = 55;
+        physics = 60;
+        geography = 50;
+        history = 65;
+    }
+    else if (name == "dawit") {
+        math = 30;
+        physics = 40;
+        geography = 35;
+        history = 45;
+    }
+    else {
+        document.getElementById("result").innerHTML =
+        "Student Not Found!";
+        return;
+    }
+
+    let total = math + physics + geography + history;
+    let average = total / 4;
+    let gpa = average / 25;
+
+    let performance;
+
+    if (average >= 70) {
+        performance = "GOOD";
+    }
+    else if (average >= 50) {
+        performance = "MIDDLE";
+    }
+    else {
+        performance = "BAD";
+    }
+
+    document.getElementById("result").innerHTML =
+
+    "<h3>Student Results</h3>" +
+    "Name: " + name + "<br><br>" +
+    "Mathematics: " + math + "<br>" +
+    "Physics: " + physics + "<br>" +
+    "Geography: " + geography + "<br>" +
+    "History: " + history + "<br><br>" +
+
+    "Total: " + total + "<br>" +
+    "Average: " + average + "<br>" +
+    "GPA: " + gpa.toFixed(2) + "<br>" +
+    "Performance: " + performance;
+
+}
+
+</script>
+
+</body>
+</html>
